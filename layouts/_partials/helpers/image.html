@@ -11,8 +11,8 @@
   loading="lazy" decoding="async">
 {{ else }}
 
-{{ $optimized := .Resize (printf "%dx%d webp" $width $height) }}
-<img src="{{ $optimized.RelPermalink }}" alt="{{ $alt }}" width="{{ $width }}" class="{{$classname}}"
+{{ $optimized := .Resize (printf "x%d webp" $height ) }}
+<img src="{{ $optimized.RelPermalink }}" alt="{{ $alt }}" width="{{ $width }}" class="{{$classname}} object-cover size-full"
   height="{{ $height }}" loading="lazy" decoding="async">
 {{ end }}
 {{ else }}
