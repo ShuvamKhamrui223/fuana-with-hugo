@@ -1,13 +1,21 @@
 {{ define "main" }}
 <section
-  class="inline-padding block-padding grid gap-6 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3"
+  class="inline-padding block-padding"
 >
-  {{ range .Pages }}
-  <li class="flex flex-col gap-3">
-    {{if .Params.coverImg}} {{ partial "helpers/image" (dict "page" . "src"
-    .Params.coverImg "alt" .LinkTitle "class" "w-full") }} {{end}}
-    <a href="{{.RelPermalink}}" class="text-black hover:text-">{{.Title}}</a>
+<ul class="w-full grid grid-cols-2 gap-6">
+  {{ range .Pages.ByDate }}
+
+  <li class="h-fit flex flex-col gap-3">
+    {{if .Params.coverImg}}
+    <div class="h-[25rem] overflow-hidden relative rounded-2xl">
+
+      {{ partial "helpers/image" (dict "page" . "src"
+      .Params.coverImg "alt" .LinkTitle "class" "object-cover") }}
+    </div>
+    {{end}}
+    <a href="{{.RelPermalink}}" class="text-black text-3xl">{{.Title}}</a>
   </li>
   {{ end }}
+</ul>
 </section>
 {{ end }}

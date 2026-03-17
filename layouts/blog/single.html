@@ -2,8 +2,13 @@
 <section class="block-padding inline-padding flex flex-col gap-6">
   <h2 class="">{{.Title}}</h2>
 
-  {{if .Params.coverImg}} {{ partial "helpers/image" (dict "page" . "src"
-  .Params.coverImg "alt" .LinkTitle "class" "w-full h-[20rem] object-cover") }}
+  
+  {{if .Params.coverImg}}
+  <div class="rounded-3xl max-w-7xl h-[35rem] w-full bg-black overflow-hidden relative">
+
+    {{ partial "helpers/image" (dict "page" . "src"
+    .Params.coverImg "alt" .LinkTitle "class" "max-w-full block object-cover") }}
+  </div>
   {{end}}
   <ul class="flex flex-wrap gap-3">
     {{ range .GetTerms "tags" }}
@@ -14,5 +19,9 @@
     >
     {{ end }}
   </ul>
+
+  <div class="prose-lg lg:prose-xl max-w-6xl">
+    {{.Content}}
+  </div>
 </section>
 {{ end }}
